@@ -1,0 +1,13 @@
+# created by the pipeline
+data/
+runs/
+outputs/
+# the trained weights in weights/ ARE committed; downloaded base models are not
+/*.pt
+
+# python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
