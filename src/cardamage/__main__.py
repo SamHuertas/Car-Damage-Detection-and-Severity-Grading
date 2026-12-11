@@ -12,6 +12,23 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("inspect", help="write outputs/inspect_report.md")
     sub.add_parser("prepare", help="convert, dedupe and split into data/processed/")
 
+    p = sub.add_parser("train", help="train the damage or the parts model")
+    p.add_argument("--task", choices=["damage", "parts"], required=True)
+    p.add_argument("--model", help="e.g. yolov8n-seg.pt (default from config.yaml)")
+    p.add_argument("--name", help="run folder name under runs/<task>/")
+    p.add_argument("--epochs", type=int)
+    p.add_argument("--imgsz", type=int)
+    p.add_argument("--batch", type=int)
+    p.add_argument("--patience", type=int)
+    p.add_argument("--no-overlap-mask", action="store_true", help="do not merge overlapping masks")
+    p.add_argument("--resume", action="store_true", help="continue an interrupted run")
+
+    p = sub.add_parser("evaluate", help="score weights on the test split")
+    p.add_argument("--task", choices=["damage", "parts"], required=True)
+    p.add_argument("--weights", required=True)
+    p.add_argument("--tag", help="suffix for the metrics file names")
+    p.add_argument("--imgsz", type=int, help="defaults to the training image size")
+
     return parser
 
 
@@ -30,6 +47,18 @@ def main(argv: list[str] | None = None) -> int:
         from cardamage.data import prepare
 
         prepare()
+    elif args.command == "train":
+        from cardamage.train import train
+
+        keys = ["model", "name", "epochs", "imgsz", "batch", "patience"]
+        overrides = {k: getattr(args, k) for k in keys}
+        if args.no_overlap_mask:
+            overrides["overlap_mask"] = False
+        train(args.task, overrides, resume=args.resume)
+    elif args.command == "evaluate":
+        from cardamage.train import evaluate
+
+        evaluate(args.task, args.weights, args.tag, args.imgsz)
     return 0
 
 

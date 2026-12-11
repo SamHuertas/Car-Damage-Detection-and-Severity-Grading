@@ -1,5 +1,6 @@
 from cardamage.__main__ import build_parser
 from cardamage.data import group_by_hash, polygon_to_yolo_line, split_groups
+from cardamage.train import train_settings
 
 RATIOS = {"train": 0.7, "val": 0.15, "test": 0.15}
 
@@ -36,5 +37,15 @@ def test_split_deterministic_and_close_to_ratios():
     assert abs(len(a["train"]) / sum(len(v) for v in a.values()) - 0.7) < 0.05
 
 
+def test_train_settings_merge_and_name():
+    s = train_settings("damage", {"epochs": 3, "batch": None})
+    assert s["epochs"] == 3 and s["batch"] == 8 and s["imgsz"] == 512
+    assert s["model"] == "yolov8n-seg.pt" and s["name"] == "yolov8n"
+    assert train_settings("damage", {"model": "yolov8s-seg.pt"})["name"] == "yolov8s"
+    assert "damage" not in s and "parts" not in s
+
+
 def test_cli_parses_commands():
     assert build_parser().parse_args(["prepare"]).command == "prepare"
+    args = build_parser().parse_args(["train", "--task", "parts", "--epochs", "2"])
+    assert args.task == "parts" and args.epochs == 2
