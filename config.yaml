@@ -1,0 +1,15 @@
+
+data:
+  repo_id: DrBimmer/car-parts-and-damage-dataset   # Hugging Face dataset
+  raw_dir: data/raw
+  processed_dir: data/processed
+  outputs_dir: outputs
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42
+  dedupe_threshold: 6       # max perceptual-hash distance for "near duplicate" photos
+  
+  # The dataset's folder names are swapped relative to their contents:
+  # "Car damages dataset" holds the 21 part classes, "Car parts dataset" the 8 damage classes.
+  subsets:
+    damage: {folder: "Car parts dataset", expected_classes: 8}
+    parts: {folder: "Car damages dataset", expected_classes: 21}
