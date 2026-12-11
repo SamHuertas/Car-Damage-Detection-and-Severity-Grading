@@ -17,9 +17,15 @@ For a GPU, install the CUDA build of PyTorch first (see pytorch.org).
 ## Data
 
 ```bash
-python -m cardamage download   # Hugging Face dataset into data/raw/
-python -m cardamage inspect    # outputs/inspect_report.md
-python -m cardamage prepare    # YOLO labels, near-duplicate groups, 70/15/15 split into data/processed/
+python -m cardamage download
+python -m cardamage inspect
+python -m cardamage prepare
 ```
 
+## Training and evaluation
 
+```bash
+python -m cardamage train --task damage
+python -m cardamage train --task parts
+python -m cardamage evaluate --task damage --weights runs/damage/<run>/weights/best.pt
+```
