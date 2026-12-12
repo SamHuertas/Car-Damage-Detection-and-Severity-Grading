@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(section: str | None = None) -> dict:
-    """The whole config.yaml, or one section of it (e.g. data, train, models, grading)."""
+    """The whole config.yaml, or one section of it (data, train, models, app, grading)."""
     with (ROOT / "config.yaml").open(encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     return cfg if section is None else cfg[section]
