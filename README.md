@@ -14,13 +14,15 @@ pip install -e ".[dev]"
 
 For a GPU, install the CUDA build of PyTorch first (see pytorch.org).
 
-## Data
+## Grade a photo
 
 ```bash
-python -m cardamage download
-python -m cardamage inspect
-python -m cardamage prepare
+python -m cardamage predict --source photo.jpg   # or a folder; writes outputs/predictions/
 ```
+
+![example](docs/images/example_1088.jpg)
+
+Grading rules: [GRADING.md](GRADING.md). Training and scores: [TRAINING.md](TRAINING.md).
 
 ## Training and evaluation
 

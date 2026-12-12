@@ -29,6 +29,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--tag", help="suffix for the metrics file names")
     p.add_argument("--imgsz", type=int, help="defaults to the training image size")
 
+    p = sub.add_parser("predict", help="grade an image or a folder of images")
+    p.add_argument("--source", required=True)
+    p.add_argument("--limit", type=int)
+
     return parser
 
 
@@ -59,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
         from cardamage.train import evaluate
 
         evaluate(args.task, args.weights, args.tag, args.imgsz)
+    elif args.command == "predict":
+        from cardamage.pipeline import predict
+
+        predict(args.source, args.limit)
     return 0
 
 

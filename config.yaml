@@ -23,3 +23,22 @@ train:
   workers: 2
   damage: {model: yolov8s-seg.pt, imgsz: 640}
   parts: {model: yolov8n-seg.pt, imgsz: 512}
+
+models:                     # weights used by predict and the app
+  damage: {weights: weights/damage.pt, imgsz: 640, conf: 0.25}
+  parts: {weights: weights/parts.pt, imgsz: 512, conf: 0.25}
+
+grading:                    # see GRADING.md
+  min_conf: 0.4             # detections below this are ignored by the rules
+  panel_conf: 0.3           # lower bar used only when counting damaged panels
+  cosmetic_types: [scratch, paint_chip, flaking, corrosion]
+  crack_types: [cracked, broken_part]
+  glass_parts: [windshield, front_window, back_window, back_windshield]
+  large_share: 0.30         # damage covering this share of its panel -> at least moderate
+  major_share: 0.60         # a major_types damage covering this share of its panel -> severe
+  major_types: [dent]       # broken/missing labels often cover a whole panel, so their share says little
+  dent_cluster: 3           # this many dents -> moderate
+  severe_panels: 3          # this many panels with significant damage -> severe
+  moderate_panels: 3        # this many panels with any damage -> moderate
+  moderate_coverage: 0.10   # damage covering this share of the visible car -> at least moderate
+  severe_coverage: 0.25     # damage covering this share of the visible car -> severe
