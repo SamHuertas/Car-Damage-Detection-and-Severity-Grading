@@ -39,9 +39,9 @@ def test_split_deterministic_and_close_to_ratios():
 
 def test_train_settings_merge_and_name():
     s = train_settings("damage", {"epochs": 3, "batch": None})
-    assert s["epochs"] == 3 and s["batch"] == 8 and s["imgsz"] == 512
-    assert s["model"] == "yolov8n-seg.pt" and s["name"] == "yolov8n"
-    assert train_settings("damage", {"model": "yolov8s-seg.pt"})["name"] == "yolov8s"
+    assert s["epochs"] == 3 and s["batch"] == 8 and s["imgsz"] == 640
+    assert s["model"] == "yolov8s-seg.pt" and s["name"] == "yolov8s"
+    assert train_settings("damage", {"model": "yolov8n-seg.pt"})["name"] == "yolov8n"
     assert "damage" not in s and "parts" not in s
 
 
