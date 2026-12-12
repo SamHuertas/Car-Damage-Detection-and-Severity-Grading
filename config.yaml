@@ -28,6 +28,12 @@ models:                     # weights used by predict and the app
   damage: {weights: weights/damage.pt, imgsz: 640, conf: 0.25}
   parts: {weights: weights/parts.pt, imgsz: 512, conf: 0.25}
 
+app:
+  host: 127.0.0.1
+  port: 7860
+  max_upload_mb: 10
+  max_side: 1600            # larger photos are shrunk before analysis
+
 grading:                    # see GRADING.md
   min_conf: 0.4             # detections below this are ignored by the rules
   panel_conf: 0.3           # lower bar used only when counting damaged panels
