@@ -33,6 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--source", required=True)
     p.add_argument("--limit", type=int)
 
+    p = sub.add_parser("serve", help="start the web app")
+    p.add_argument("--share", action="store_true", help="public Gradio link (e.g. on Colab)")
     return parser
 
 
@@ -67,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
         from cardamage.pipeline import predict
 
         predict(args.source, args.limit)
+    elif args.command == "serve":
+        from cardamage.app import serve
+
+        serve(share=args.share)
     return 0
 
 
